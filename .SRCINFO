@@ -1,7 +1,7 @@
 pkgbase = arqueon-desktop-assets
 	pkgdesc = Curated desktop assets (meta packages)
-	pkgver = 1.2.0
-	pkgrel = 1
+	pkgver = 1.3.0
+	pkgrel = 2
 	url = https://github.com/arqueon/desktop-assets
 	arch = any
 	license = MIT
@@ -18,27 +18,16 @@ pkgname = arqueon-desktop-assets
 	depends = arqueon-desktop-login
 
 pkgname = arqueon-desktop-engine
-	pkgdesc = Dynamic colour engine: Material You generation and folder recolouring
+	pkgdesc = Dynamic Material colours and desktop settings
 	depends = matugen
-	depends = papirus-folders
 	depends = dconf
 	depends = xsettingsd
 
 pkgname = arqueon-desktop-icons
-	pkgdesc = Icon themes: Papirus as the working set, Adwaita/Breeze as fallback
-	depends = papirus-icon-theme
+	pkgdesc = Dux Icons generator with GTK and Qt fallback themes
+	depends = dux-icons
 	depends = adwaita-icon-theme
 	depends = breeze-icons
-	optdepends = tela-icon-theme: flat, colourful alternative
-	optdepends = colloid-icon-theme-git: closest match to a Material shell
-	optdepends = qogir-icon-theme-git: muted Material alternative
-	optdepends = fluent-icon-theme-git: Windows 11 look
-	optdepends = kora-icon-theme: elegant, well maintained
-	optdepends = papirus-folders-catppuccin-git: Catppuccin folder accents for Papirus
-	optdepends = morewaita-icon-theme: adds app icons on top of Adwaita without replacing it; AUR package maintained by the upstream author
-	optdepends = adwaita-colors-icon-theme: accent-coloured Adwaita folders (GNOME 47+ style), same author as MoreWaita
-	optdepends = vimix-icon-theme: Material flavour, vinceliuice, alive (2025.08)
-	optdepends = whitesur-icon-theme-git: completes the WhiteSur look
 
 pkgname = arqueon-desktop-themes
 	pkgdesc = GTK themes. GTK4/libadwaita takes colour only — see the note below

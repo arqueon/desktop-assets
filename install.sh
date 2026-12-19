@@ -2,7 +2,6 @@
 set -euo pipefail
 
 repo_url=https://github.com/arqueon/desktop-assets.git
-papirus_package=papirus-folders-catppuccin-git
 install_dms=false
 install_fonts=false
 workdir=
@@ -87,7 +86,6 @@ Options:
   --all             Install the base, DMS integration, and font pairings
   --dms             Install the optional Catppuccin Kvantum/GTK pairing
   --fonts           Install the optional document font pairings
-  --stock-papirus   Use stock papirus-folders instead of Catppuccin colours
   -h, --help        Show this help
 EOF
 }
@@ -100,7 +98,6 @@ while (($#)); do
       ;;
     --dms) install_dms=true ;;
     --fonts) install_fonts=true ;;
-    --stock-papirus) papirus_package=papirus-folders ;;
     -h|--help)
       usage
       exit 0
@@ -161,6 +158,11 @@ makepkg_config=${workdir}/makepkg.conf
   printf '\nPACMAN_AUTH=(sudo -n)\n'
 } >"${makepkg_config}"
 
+# A checkout must build its own recipes, including changes not yet merged.
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+if [[ -z ${ARQUEON_DESKTOP_ASSETS_SOURCE_DIR:-} && -e $script_dir/.git && -f $script_dir/PKGBUILD && -f $script_dir/recipes/material-bibata-cursor/PKGBUILD ]]; then
+  ARQUEON_DESKTOP_ASSETS_SOURCE_DIR=$script_dir
+fi
 if [[ -n ${ARQUEON_DESKTOP_ASSETS_SOURCE_DIR:-} ]]; then
   if [[ ! -f ${ARQUEON_DESKTOP_ASSETS_SOURCE_DIR}/PKGBUILD ]]; then
     printf 'Invalid ARQUEON_DESKTOP_ASSETS_SOURCE_DIR: %s\n' \
@@ -174,9 +176,14 @@ else
   cd "$workdir/repo"
 fi
 
+if ! grep -Eq '^[[:space:]]*depends = dux-icons$' .SRCINFO; then
+  printf 'This installer needs the Dux Icons recipes. Run install.sh from the matching checkout.\n' >&2
+  exit 1
+fi
+
 printf '\n==> Installing AUR prerequisites\n'
 install_with_paru --asdeps \
-  "$papirus_package" \
+  dux-icons \
   catppuccin-cursors-mocha \
   fish \
   gtk-engine-murrine \

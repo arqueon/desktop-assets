@@ -75,9 +75,9 @@ chmod +x "${fake_bin}"/*
 
 run_installer() {
   : >"${command_log}"
+  unset ARQUEON_DESKTOP_ASSETS_SOURCE_DIR
   COMMAND_LOG=${command_log} \
     FAKE_PACKAGE_DIR=${fake_package_dir} \
-    ARQUEON_DESKTOP_ASSETS_SOURCE_DIR=${repo_root} \
     PATH="${fake_bin}:${PATH}" \
     bash "${repo_root}/install.sh" "$@"
 }
@@ -125,13 +125,24 @@ material_pacman_line=$(grep '^pacman ' "${command_log}" | grep 'material-bibata-
 [[ $material_pacman_line == *'/material-bibata-cursor-1-any.pkg.tar.zst'* ]]
 [[ $material_pacman_line != *'/material-bibata-cursor-debug-'* ]]
 
-run_installer --stock-papirus
-
+assert_native_icons() {
+  grep -Fq '<dux-icons>' "${command_log}"
+  if grep -qi 'papirus' "${command_log}" "$repo_root/PKGBUILD" "$repo_root/.SRCINFO" || grep -q '^git .*<clone>' "${command_log}"; then
+    printf 'Unexpected legacy package or checkout replacement\n' >&2
+    exit 1
+  fi
+  local icons
+  icons=$(awk '/^pkgname = /{in_icons = ($3 == "arqueon-desktop-icons")} in_icons && $1 ~ /^(opt)?depends$/ {print $1, $3}' "$repo_root/.SRCINFO")
+  [[ $icons == $'depends dux-icons\ndepends adwaita-icon-theme\ndepends breeze-icons' ]]
+}
+assert_native_icons
+run_installer
 [[ $(grep -c '^paru ' "${command_log}") -eq 1 ]]
-grep '^paru ' "${command_log}" | grep -Fq '<papirus-folders>'
-if grep '^paru ' "${command_log}" | grep -Fq '<papirus-folders-catppuccin-git>'; then
-  printf 'Stock Papirus mode selected the Catppuccin package\n' >&2
+assert_native_icons
+if run_installer --stock-papirus >/dev/null 2>&1; then
+  printf 'Retired option still accepted\n' >&2
   exit 1
 fi
+[[ ! -s $command_log ]]
 
 printf 'installer tests: ok\n'

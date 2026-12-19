@@ -10,19 +10,20 @@ personal repo or a manual build, so on a fresh machine this is enough:
 
 ### Base installation
 
-The simplest route is to download the installer, inspect it, and run it:
+For the Dux Icons catalogue, use the installer and recipes from the same branch.
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/arqueon/desktop-assets/master/install.sh
+git clone --branch feat/dux-icons https://github.com/arqueon/desktop-assets
+cd desktop-assets
 less install.sh
 bash install.sh             # base desktop
 bash install.sh --all       # base + DMS integration + font pairings
 ```
 
-Available options are `--dms`, `--fonts`, and `--stock-papirus`. `--dms` adds
-the Catppuccin Kvantum/GTK pair; the base already contains the automatic-sync
-components. The last option uses the stock Papirus colours instead of the
-Catppuccin variant. The script works in a temporary directory and runs every
+The base includes Dux Icons. Use `--dms` to add the Catppuccin Kvantum/GTK
+pair and `--fonts` for optional font pairings. Running the installer from a
+checkout uses that branch's recipes.
+The script works in a temporary directory and runs every
 package transaction unattended (`--noconfirm`, no review or upgrade menus).
 It authenticates `sudo` once at the start and keeps that credential alive; if
 the timestamp is already active or passwordless sudo is configured, it needs
@@ -40,10 +41,10 @@ updated.
 The equivalent manual installation is:
 
 ```sh
-git clone https://github.com/arqueon/desktop-assets
+git clone --branch feat/dux-icons https://github.com/arqueon/desktop-assets
 cd desktop-assets
 paru -S --needed --asdeps --noconfirm --skipreview \
-  papirus-folders-catppuccin-git catppuccin-cursors-mocha gtk-engine-murrine \
+  dux-icons catppuccin-cursors-mocha gtk-engine-murrine \
   qadwaitadecorations-qt6 kvantum-theme-libadwaita-git qt6ct-kde
 (cd recipes/material-bibata-cursor && makepkg -si --needed --noconfirm)
 makepkg -si --needed --noconfirm
@@ -53,11 +54,6 @@ The first step exists because those six are the only hard *depends* that
 live in the AUR; everything else comes from official repos and `pacman -U`
 pulls it in by itself. (On CachyOS, `kvantum-theme-libadwaita-git` ships in
 the `cachyos` repo and paru takes it from there without building.)
-
-`papirus-folders-catppuccin-git` provides the same `papirus-folders` command
-as the stock package and intentionally conflicts with it. The installer accepts
-that replacement noninteractively. To keep the stock colours instead, pass
-`--stock-papirus`; the two packages are never installed together.
 
 ### Optional integrations
 
@@ -84,11 +80,9 @@ nothing into `$HOME` and write no configuration. Which theme is in use at any
 moment is decided by DankMaterialShell and propagated by its
 `dms-theme-sync` plugin.
 
-Installed is not the same as selected. Papirus can be available while DMS
-still keeps `System Default` as its canonical icon theme. Theme Sync then
-reports folder-colour capability as blocked, explains the mismatch, and offers
-an explicit **Use Papirus-Dark** action. Installing this catalogue never
-changes that user preference automatically.
+In Dux 2.2 or later, choose **Dux Icons** under **Dux Theme Sync →
+Icons & cursor**. Select it in both modes if you use separate light and
+dark themes. Installation leaves your current selection unchanged.
 
 ## The catalogue
 
@@ -100,8 +94,8 @@ Packages marked with `*` come from the AUR; the rest, from official repos.
 
 | Metapackage | Assets |
 |---|---|
-| `arqueon-desktop-engine` | `matugen` (Material You dynamic color) · `papirus-folders`\* (folder recoloring via CLI) · `dconf` · `xsettingsd` |
-| `arqueon-desktop-icons` | `papirus-icon-theme` (working set) · `adwaita-icon-theme` and `breeze-icons` (mandatory GTK/Qt fallback) |
+| `arqueon-desktop-engine` | `matugen` (Material You dynamic color) · `dconf` · `xsettingsd` |
+| `arqueon-desktop-icons` | `dux-icons`\* (Dux generator) · `adwaita-icon-theme` and `breeze-icons` (mandatory GTK/Qt fallback) |
 | `arqueon-desktop-themes` | `adw-gtk-theme` → `adw-gtk3` / `adw-gtk3-dark` · `breeze-gtk` (GTK half of the native Breeze pair) · `gtk-engine-murrine` (GTK2 themes) |
 | `arqueon-desktop-unified` | `breeze` (Qt6) + `breeze5` (Qt5) · `kvantum` · `kvantum-theme-libadwaita-git`† (KvLibadwaita: libadwaita replicated in Qt) · `qadwaitadecorations-qt6`\* (Adwaita-style CSD for Qt windows) |
 | `arqueon-desktop-qt` | `qt5ct` · `qt6ct-kde`\* · `qt6-tools` / `qtdiag` |
@@ -162,7 +156,6 @@ its rationale in the `PKGBUILD`:
 
 | Scope | Packages |
 |---|---|
-| Icons | `tela-icon-theme`\* · `colloid-icon-theme-git`\* · `qogir-icon-theme-git`\* · `fluent-icon-theme-git`\* · `kora-icon-theme`\* · `papirus-folders-catppuccin-git`\* (Catppuccin accents for Papirus) · `morewaita-icon-theme`\* (adds apps on top of Adwaita without replacing it; AUR by the author himself) · `adwaita-colors-icon-theme`\* (GNOME 47+ accent folders) · `vimix-icon-theme`\* · `whitesur-icon-theme-git`\* |
 | GTK themes | `qogir-gtk-theme-git`\* · `lavanda-gtk-theme-git`\* · `matcha-gtk-theme`\* · `catppuccin-gtk-theme-git`\* (the live one; see `recipes/`) · `colloid-gtk-theme-git`\* · `orchis-theme` · `fluent-gtk-theme-git`\* · `whitesur-gtk-theme-git`\* · `graphite-gtk-theme-git`\* · the Fausto-Korpsvart family by palette: `gruvbox-gtk-theme-git`\* · `tokyonight-gtk-theme-git`\* · `everforest-gtk-theme-git`\* · `kanagawa-gtk-theme-git`\* · `rose-pine-gtk-theme`\* |
 | Qt pairs (in `unified`) | `kvantum-qt5` · `kvantum-theme-qogir-git`\* · `kvantum-theme-lavanda-git`\* · `kvantum-theme-matcha-git`\* (local candidate; see `recipes/`) · `kvantum-theme-whitesur-git`\* · `kvantum-theme-orchis-git`\* · `kvantum-theme-catppuccin-git`\* · `kvantum-theme-materia` + `materia-gtk-theme` |
 | Cursors | `catppuccin-cursors-latte`\* (light mode) · `bibata-cursor-theme`\* · `capitaine-cursors` · `phinger-cursors`\* · `adwaita-cursors` · `vimix-cursors` (official, vinceliuice) · `nordzy-cursors`\* · `xcursor-simp1e`\* · `googledot-cursor-theme`\* · `notwaita-cursor-theme`\* — the XCursor alias sets of these last five not audited yet |
@@ -211,10 +204,10 @@ Pine, Everforest, Nightfox, Kanagawa, Solarized Osaka, Material) is the
 reference living upstream in 2026. Also frozen and out: `dracula-gtk-theme`
 (2023) and `nordic-theme` (2022).
 
-**Papirus, and nothing else, as the working set.** It has the best coverage
-for a mix of GTK, Qt and Electron apps, and it is the only one shipping ~80
-folder colors in a single package, recolorable via CLI. Tela, Colloid and
-friends fall back to the "one package per color" model.
+**Dux Icons** generates application, folder and file icons from the Dux
+palette. The AUR package installs `/usr/bin/dux-icons`. The catalogue keeps
+Adwaita, hicolor and Breeze for desktop and application fallbacks.
+It does not remove previously installed packages or cursor themes.
 
 **Adwaita and Breeze are not decoration.** GTK and Qt fall back to them when
 a theme is missing an icon. They stay installed, always.
@@ -292,8 +285,8 @@ sudo pacman -U --needed --noconfirm ttf-impallari-libre-franklin-*.pkg.tar.zst
 
 ## Verification
 
-The installer has an isolated command-stub test: it exercises `--all` and
-`--stock-papirus`, verifies every package transaction is noninteractive, and
+The installer has an isolated command-stub test: it exercises the base and
+`--all` paths, verifies every package transaction is noninteractive, and
 ensures Catppuccin GTK is built from the local batch-mode recipe:
 
 ```sh

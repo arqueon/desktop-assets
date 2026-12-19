@@ -3,7 +3,7 @@
 # Reproducible desktop asset catalogue: icons, GTK/Qt themes, cursors and fonts.
 # Everything here resolves from the official repositories or the AUR — nothing
 # is fetched from a personal repo or built by hand. The install flow lives in
-# the README: pre-install the five hard AUR depends with paru, then makepkg and
+# the README: pre-install the AUR dependencies with paru, then makepkg and
 # pacman -U the metas (paru -U is a pacman passthrough and cannot resolve AUR
 # dependencies). The optional fonts-pairings meta has its own recipe.
 #
@@ -23,8 +23,8 @@ pkgname=(
   arqueon-desktop-fonts
   arqueon-desktop-login
 )
-pkgver=1.2.0
-pkgrel=1
+pkgver=1.3.0
+pkgrel=2
 pkgdesc="Curated desktop assets (meta packages)"
 arch=('any')
 url="https://github.com/arqueon/desktop-assets"
@@ -45,30 +45,13 @@ package_arqueon-desktop-assets() {
 }
 
 package_arqueon-desktop-engine() {
-  pkgdesc="Dynamic colour engine: Material You generation and folder recolouring"
-  # Both implementations provide this virtual package. The Catppuccin variant
-  # conflicts with and replaces the stock one while satisfying this dependency.
-  depends=(matugen papirus-folders dconf xsettingsd)
+  pkgdesc="Dynamic Material colours and desktop settings"
+  depends=(matugen dconf xsettingsd)
 }
 
 package_arqueon-desktop-icons() {
-  pkgdesc="Icon themes: Papirus as the working set, Adwaita/Breeze as fallback"
-  # Papirus has the widest app coverage for a GTK+Qt+Electron mix and ~80 folder
-  # colours in one package. Adwaita and Breeze are not decoration: GTK and Qt
-  # fall back to them for icons a theme is missing, so they always stay.
-  depends=(papirus-icon-theme adwaita-icon-theme breeze-icons)
-  optdepends=(
-    'tela-icon-theme: flat, colourful alternative'
-    'colloid-icon-theme-git: closest match to a Material shell'
-    'qogir-icon-theme-git: muted Material alternative'
-    'fluent-icon-theme-git: Windows 11 look'
-    'kora-icon-theme: elegant, well maintained'
-    'papirus-folders-catppuccin-git: Catppuccin folder accents for Papirus'
-    'morewaita-icon-theme: adds app icons on top of Adwaita without replacing it; AUR package maintained by the upstream author'
-    'adwaita-colors-icon-theme: accent-coloured Adwaita folders (GNOME 47+ style), same author as MoreWaita'
-    'vimix-icon-theme: Material flavour, vinceliuice, alive (2025.08)'
-    'whitesur-icon-theme-git: completes the WhiteSur look'
-  )
+  pkgdesc="Dux Icons generator with GTK and Qt fallback themes"
+  depends=(dux-icons adwaita-icon-theme breeze-icons)
 }
 
 package_arqueon-desktop-themes() {
