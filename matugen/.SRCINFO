@@ -1,0 +1,13 @@
+pkgbase = arqueon-desktop-matugen
+	pkgdesc = Dux Desktop Matugen templates and opt-in application integrations
+	pkgver = 2.2.0
+	pkgrel = 1
+	url = https://github.com/arqueon/desktop-assets
+	arch = any
+	license = MIT
+	license = GPL-3.0-or-later
+	depends = matugen
+	optdepends = python: Trilium theme helper
+	optdepends = bun: Plannotator preload
+
+pkgname = arqueon-desktop-matugen

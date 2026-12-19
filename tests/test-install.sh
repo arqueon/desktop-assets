@@ -96,6 +96,7 @@ assert_all_lines_contain() {
 }
 
 run_installer --all
+grep -Fq "makepkg cwd=<${repo_root}/matugen>" "${command_log}"
 
 [[ $(grep -c '^paru ' "${command_log}") -eq 3 ]]
 assert_all_lines_contain paru '<--noconfirm>'
@@ -137,6 +138,7 @@ assert_native_icons() {
 }
 assert_native_icons
 run_installer
+if grep -Fq "makepkg cwd=<${repo_root}/matugen>" "${command_log}"; then exit 1; fi
 [[ $(grep -c '^paru ' "${command_log}") -eq 1 ]]
 assert_native_icons
 if run_installer --stock-papirus >/dev/null 2>&1; then

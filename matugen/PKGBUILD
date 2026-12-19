@@ -1,0 +1,27 @@
+# Build from this directory in the desktop-assets checkout.
+pkgname=arqueon-desktop-matugen
+pkgver=2.2.0
+pkgrel=1
+pkgdesc="Dux Desktop Matugen templates and opt-in application integrations"
+arch=(any)
+url="https://github.com/arqueon/desktop-assets"
+license=(MIT GPL-3.0-or-later)
+depends=(matugen)
+optdepends=('python: Trilium theme helper' 'bun: Plannotator preload')
+
+package() {
+  local checksum path mode
+  local dest="$pkgdir/usr/share/desktop-assets/matugen"
+  cd "$startdir"
+  sha256sum --quiet --strict -c SHA256SUMS || return 1
+  while read -r checksum path; do
+    [[ -f "$path" && ! -L "$path" && "$path" != /* && "$path" != *..* ]] || return 1
+    mode=644
+    case "$path" in
+      trilium/trilium-matugen-sync|plannotator/plannotator-wrapper.sh) mode=755 ;;
+    esac
+    install -Dm"$mode" -- "$path" "$dest/$path"
+  done < SHA256SUMS
+  install -Dm644 SHA256SUMS "$dest/SHA256SUMS"
+  install -Dm644 licenses/*.MIT -t "$pkgdir/usr/share/licenses/$pkgname"
+}

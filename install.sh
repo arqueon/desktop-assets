@@ -84,7 +84,7 @@ Installs the Arqueon desktop asset meta packages.
 
 Options:
   --all             Install the base, DMS integration, and font pairings
-  --dms             Install the optional Catppuccin Kvantum/GTK pairing
+  --dms             Install the Matugen catalogue and Catppuccin Kvantum/GTK pairing
   --fonts           Install the optional document font pairings
   -h, --help        Show this help
 EOF
@@ -202,6 +202,7 @@ printf '\n==> Building and installing the base meta packages\n'
 build_and_install .
 
 if [[ $install_dms == true ]]; then
+  build_and_install matugen
   printf '\n==> Installing optional DMS integration\n'
   install_with_paru --asdeps \
     gnome-themes-extra \

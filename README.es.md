@@ -3,7 +3,7 @@
 *Léelo en [inglés](README.md) — esa es la versión canónica; esta traducción puede rezagarse.*
 
 Catálogo reproducible de iconos, temas GTK/Qt, cursores y fuentes para mi
-escritorio (CachyOS + niri + DankMaterialShell).
+escritorio (CachyOS + niri + Dux Desktop).
 
 Todo se resuelve desde **repos oficiales o el AUR**. Nada viene de un repo
 personal ni se compila a mano, así que en una máquina nueva basta:
@@ -20,7 +20,7 @@ bash install.sh             # escritorio base
 bash install.sh --all       # base + integración DMS + pares tipográficos
 ```
 
-La base incluye Dux Icons. La opción `--dms` añade la pareja Kvantum/GTK
+La base incluye Dux Icons. La opción `--dms` añade el catálogo de Matugen y la pareja Kvantum/GTK
 Catppuccin y `--fonts` añade las familias tipográficas opcionales.
 Si trabajas en un clon, el instalador usa las recetas de esa rama.
 El script trabaja en un directorio temporal y
@@ -76,9 +76,18 @@ seis dependencias AUR anteriores, instala la receta Bibata y después usa
 propia receta, así que no puede bloquear la instalación ni las actualizaciones
 del paquete base dividido.
 
-Los paquetes están **vacíos**: solo declaran dependencias. No instalan nada en
-`$HOME` ni escriben configuración. Qué tema se usa en cada momento lo decide
-DankMaterialShell, y lo propaga su plugin `dms-theme-sync`.
+Los metapaquetes base declaran dependencias. Dux Desktop selecciona el tema
+y Dux Theme Sync lo propaga a las aplicaciones.
+
+### Temas de aplicaciones para Dux y Matugen
+
+El [catálogo de aplicaciones](matugen/README.md) incluye Trilium, Zed, Herdr
+en terminal y escritorio, Fuzzel, Plannotator, Quarto, Strata, Orca y las
+plantillas nativas de Dux 2.2. Para instalar solo el catálogo, usa
+`(cd matugen && makepkg -si)`. Las opciones `--dms` y `--all` también instalan
+`arqueon-desktop-matugen` en `/usr/share/desktop-assets/matugen/`. Activa cada
+aplicación siguiendo su guía. La instalación conserva tu configuración y deja
+los scripts de integración desactivados.
 
 En Dux 2.2 o posterior, selecciona **Dux Icons** en **Dux Theme Sync →
 Icons & cursor**. Si separas los modos claro y oscuro, selecciona el paquete

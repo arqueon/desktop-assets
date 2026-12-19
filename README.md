@@ -3,7 +3,7 @@
 *Read this in [Spanish](README.es.md).*
 
 Reproducible catalogue of icons, GTK/Qt themes, cursors and fonts for my
-desktop (CachyOS + niri + DankMaterialShell).
+desktop (CachyOS + niri + Dux Desktop).
 
 Everything resolves from **official repos or the AUR**. Nothing comes from a
 personal repo or a manual build, so on a fresh machine this is enough:
@@ -20,7 +20,7 @@ bash install.sh             # base desktop
 bash install.sh --all       # base + DMS integration + font pairings
 ```
 
-The base includes Dux Icons. Use `--dms` to add the Catppuccin Kvantum/GTK
+The base includes Dux Icons. Use `--dms` to add the Matugen catalogue and the Catppuccin Kvantum/GTK
 pair and `--fonts` for optional font pairings. Running the installer from a
 checkout uses that branch's recipes.
 The script works in a temporary directory and runs every
@@ -75,10 +75,17 @@ the six AUR dependencies above, install the Bibata recipe, then use
 `fonts-pairings` meta has its own recipe, so
 it cannot block installation or upgrades of the base split package.
 
-The packages are **empty**: they only declare dependencies. They install
-nothing into `$HOME` and write no configuration. Which theme is in use at any
-moment is decided by DankMaterialShell and propagated by its
-`dms-theme-sync` plugin.
+The base meta packages declare dependencies. Dux Desktop selects the theme and
+Dux Theme Sync propagates it to applications.
+
+### Dux and Matugen application themes
+
+The [application catalogue](matugen/README.md) includes Trilium, Zed, both Herdr
+interfaces, Fuzzel, Plannotator, Quarto, Strata, Orca and the native Dux 2.2
+templates. Install just the catalogue with `(cd matugen && makepkg -si)`.
+The `--dms` and `--all` options also install `arqueon-desktop-matugen` under
+`/usr/share/desktop-assets/matugen/`. Select the applications you want from
+the guide. Installation leaves your home directory and active hooks untouched.
 
 In Dux 2.2 or later, choose **Dux Icons** under **Dux Theme Sync →
 Icons & cursor**. Select it in both modes if you use separate light and
