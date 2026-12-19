@@ -10,10 +10,8 @@ personal ni se compila a mano, así que en una máquina nueva basta:
 
 ### Instalación base
 
-Para instalar el catálogo de Dux Icons, usa el instalador y las recetas de la misma rama.
-
 ```sh
-git clone --branch feat/dux-icons https://github.com/arqueon/desktop-assets
+git clone https://github.com/arqueon/desktop-assets
 cd desktop-assets
 less install.sh
 bash install.sh             # escritorio base
@@ -41,7 +39,7 @@ fuentes fijadas de la receta.
 La instalación manual equivalente es:
 
 ```sh
-git clone --branch feat/dux-icons https://github.com/arqueon/desktop-assets
+git clone https://github.com/arqueon/desktop-assets
 cd desktop-assets
 paru -S --needed --asdeps --noconfirm --skipreview \
   dux-icons catppuccin-cursors-mocha gtk-engine-murrine \
@@ -103,11 +101,11 @@ Los paquetes marcados con `*` vienen del AUR; el resto, de repos oficiales.
 
 | Metapaquete | Assets |
 |---|---|
-| `arqueon-desktop-engine` | `matugen` (color dinámico Material You) · `dconf` · `xsettingsd` |
-| `arqueon-desktop-icons` | `dux-icons`\* (generador de Dux) · `adwaita-icon-theme` y `breeze-icons` (fallback obligado de GTK/Qt) |
+| `arqueon-desktop-engine` | `matugen` (color dinámico Material You) · `dconf` · `gsettings-desktop-schemas` · `xdg-desktop-portal-gtk` · `xsettingsd` |
+| `arqueon-desktop-icons` | `dux-icons`\* (generador de Dux; binario externo hasta Dux 2.2.0, integrado en `/usr/bin/dms` desde 2.2.1+) · `adwaita-icon-theme` y `breeze-icons` (fallback obligado de GTK/Qt) |
 | `arqueon-desktop-themes` | `adw-gtk-theme` → `adw-gtk3` / `adw-gtk3-dark` · `breeze-gtk` (mitad GTK de la pareja Breeze nativa) · `gtk-engine-murrine` (temas GTK2) |
 | `arqueon-desktop-unified` | `breeze` (Qt6) + `breeze5` (Qt5) · `kvantum` · `kvantum-theme-libadwaita-git`† (KvLibadwaita: libadwaita replicado en Qt) · `qadwaitadecorations-qt6`\* (CSD estilo Adwaita para ventanas Qt) |
-| `arqueon-desktop-qt` | `qt5ct` · `qt6ct-kde`\* · `qt6-tools` / `qtdiag` |
+| `arqueon-desktop-qt` | `qt5ct` · `qt6ct-kde`\* · `qt6-tools` (`qtdiag` + `qtplugininfo`) |
 | `arqueon-desktop-cursors` | `catppuccin-cursors-mocha`\* (los 16 acentos, alias XCursor completo) · `material-bibata-cursor` (receta local, 28 variantes para el acento automático) |
 | `arqueon-desktop-fonts` | `otf-cascadia-code` · `ttf-jetbrains-mono` · `ttf-nerd-fonts-symbols` (glifos por fallback) · `ttf-roboto` · `inter-font` · `adobe-source-serif-fonts` · `noto-fonts` + `-cjk` + `-emoji` (cobertura) · `ttf-liberation` (métricas MS con licencia limpia) |
 | `arqueon-desktop-login` | (vacío: solo documenta opcionales de SDDM/Plymouth) |
@@ -115,7 +113,7 @@ Los paquetes marcados con `*` vienen del AUR; el resto, de repos oficiales.
 † repo `cachyos` en CachyOS; AUR en Arch puro. Igual `otf-intel-one-mono` entre
 los opcionales.
 
-En total, la instalación base son 39 paquetes: los 9 metas y 30 dependencias
+En total, la instalación base son 41 paquetes: los 9 metas (bloqueados a la misma versión) y 32 dependencias
 reales.
 
 ### Las parejas Qt + GTK (por qué existe `unified`)
@@ -146,18 +144,20 @@ con su mantenedor actual.
 Sin Kvantum empaquetado: Colloid, Graphite y Fluent (el de Fluent lleva
 huérfano desde 2020) — fuera hasta que alguien los empaquete.
 
-### El escritorio de referencia (verificado 10-jul-2026)
+### El escritorio de referencia (verificado 19-dic-2026)
 
 La combinación que este catálogo alimenta y que está corriendo en producción:
-DankMaterialShell + [dms-theme-sync ≥ 0.7](https://github.com/arqueon/dms-theme-sync)
-con su ruta de sincronización **Automatic**, `qt6ct-kde` en lugar de qt6ct, y
-la pareja completa del tema GTK activo. Con eso la ruta se resuelve sola en
-cada apply: pareja Qt nativa (por ahora Breeze) → pareja Kvantum si existe →
-Kvantum renderizado de la paleta DMS →
-paleta vía qt6ct-kde → seguir a GTK. El plugin detecta qué hay instalado (sonda
-`--probe-qt`) y diagnostica lo que falte — incluida la trampa silenciosa de que
-el qt6ct de fábrica no sabe leer `DankMatugen.colors` y deja las apps Qt con la
-paleta por defecto sin decir nada.
+Dux Desktop 2.2 + [dms-theme-sync ≥ 0.22](https://github.com/arqueon/dms-theme-sync)
+con Dux como única autoridad de apariencia, propagación **Automatic**, `qt6ct-kde`
+en lugar de `qt6ct`, y la pareja completa del tema GTK activo (actualmente
+`Breeze` / `Breeze-Dark` nativo enlazado en vivo con Matugen en GTK 3/4 mediante
+`dms-theme-sync-gtk.css`). En cada apply la ruta Qt se resuelve sola: pareja Qt
+nativa (Breeze) → pareja Kvantum si existe → Kvantum renderizado con la paleta
+de Dux → paleta vía `qt6ct-kde` → seguir a GTK. El plugin detecta qué hay
+instalado (`--probe-qt`), comprueba la ABI de `libqt6ct.so` frente a
+`libQt6Core.so.6` con `/usr/lib/qt6/bin/qtplugininfo`, sincroniza `[WM]` /
+`[KDE]` / `[Colors:*]` en `kdeglobals`, y expone opcionalmente en solo lectura
+GTK, Qt/KDE, Fontconfig y Kvantum a Flatpak.
 
 ### Opcionales documentados (`optdepends`)
 
@@ -166,6 +166,7 @@ No los instala nada; son el menú curado de alternativas, con su porqué en el
 
 | Ámbito | Paquetes |
 |---|---|
+| Motor y Qt (`engine`, `qt`) | `flatpak` (overrides GTK/Qt/KDE para sandboxes) · `qtengine`\* (consumidor alternativo de tema Qt 6) |
 | Temas GTK | `qogir-gtk-theme-git`\* · `lavanda-gtk-theme-git`\* · `matcha-gtk-theme`\* · `catppuccin-gtk-theme-git`\* (el vivo; ver `recipes/`) · `colloid-gtk-theme-git`\* · `orchis-theme` · `fluent-gtk-theme-git`\* · `whitesur-gtk-theme-git`\* · `graphite-gtk-theme-git`\* · familia Fausto-Korpsvart por paleta: `gruvbox-gtk-theme-git`\* · `tokyonight-gtk-theme-git`\* · `everforest-gtk-theme-git`\* · `kanagawa-gtk-theme-git`\* · `rose-pine-gtk-theme`\* |
 | Parejas Qt (en `unified`) | `kvantum-qt5` · `kvantum-theme-qogir-git`\* · `kvantum-theme-lavanda-git`\* · `kvantum-theme-matcha-git`\* (candidato local; ver `recipes/`) · `kvantum-theme-whitesur-git`\* · `kvantum-theme-orchis-git`\* · `kvantum-theme-catppuccin-git`\* · `kvantum-theme-materia` + `materia-gtk-theme` |
 | Cursores | `catppuccin-cursors-latte`\* (modo claro) · `bibata-cursor-theme`\* · `capitaine-cursors` · `phinger-cursors`\* · `adwaita-cursors` · `vimix-cursors` (oficial, vinceliuice) · `nordzy-cursors`\* · `xcursor-simp1e`\* · `googledot-cursor-theme`\* · `notwaita-cursor-theme`\* — alias XCursor de estos cinco sin auditar aún |
@@ -215,7 +216,10 @@ Kanagawa, Solarized Osaka, Material) es el upstream vivo de referencia en 2026.
 También congelados y fuera: `dracula-gtk-theme` (2023) y `nordic-theme` (2022).
 
 **Dux Icons** genera los iconos de aplicaciones, carpetas y tipos de archivo
-a partir de la paleta de Dux. El paquete de AUR instala `/usr/bin/dux-icons`.
+a partir de la paleta de Dux. Hasta Dux 2.2.0 el paquete de AUR instala
+`/usr/bin/dux-icons`; desde Dux 2.2.1+, Dux incorpora el generador dentro de
+`/usr/bin/dms` (el paquete independiente permanece en `arqueon-desktop-icons`
+mientras los repositorios distribuyan 2.2.0 y para compatibilidad con 2.0/2.1).
 El catálogo conserva Adwaita, hicolor y Breeze como respaldo para el escritorio
 y las aplicaciones. Los paquetes previos y los cursores se conservan al actualizar.
 

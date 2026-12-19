@@ -109,7 +109,7 @@ while IFS= read -r makepkg_line; do
   [[ $makepkg_line == *'<--noconfirm>'* ]]
 done < <(grep '^makepkg .*<--cleanbuild>' "${command_log}")
 
-if grep '^paru ' "${command_log}" | grep -Fq '<catppuccin-gtk-theme-git>'; then
+if grep -Fq '<catppuccin-gtk-theme-git>' < <(grep '^paru ' "${command_log}"); then
   printf 'Catppuccin GTK must be built from the local noninteractive recipe\n' >&2
   exit 1
 fi

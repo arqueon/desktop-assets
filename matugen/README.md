@@ -29,7 +29,7 @@ Change the palette and check the application's output file and appearance. If th
 ## Sources and verification
 
 - [Dux Shell 2.2.0](https://github.com/duxlabs-dev/dux-shell/tree/83d492c64041e891cecec09d661da70e71d00f93/quickshell/matugen) supplies the contents of `dux/` under the [MIT license](licenses/dux-shell.MIT). The native Zed template credits Adarsh219.
-- [Dux Theme Sync](https://github.com/arqueon/dms-theme-sync/tree/103435841c4cfd76a94dfd37960f1a8e7c919faf/assets) supplies the companion guides, helpers and templates under [GPL-3.0-or-later](licenses/dms-theme-sync.GPL-3.0), with the [Strata Extras MIT notice](licenses/strata-extras.MIT) for its template. The Trilium helper checks the current Dux cache first.
+- [Dux Theme Sync](https://github.com/arqueon/dms-theme-sync/tree/v0.22.0/assets) supplies the companion guides, helpers and templates under [GPL-3.0-or-later](licenses/dms-theme-sync.GPL-3.0), with the [Strata Extras MIT notice](licenses/strata-extras.MIT) for its template. The Trilium helper checks the current Dux cache first.
 - [Orca Dux Matugen](https://github.com/arqueon/orca-dux-matugen/tree/d8079fa0f4f2033192dbc48caad2169a5fad6fac/matugen) supplies the two Orca templates under the [MIT license](licenses/orca-dux-matugen.MIT).
 
 Run `python3 tests/test-matugen.py` from the repository root with Python 3.11+ and Matugen 4.2. It renders the 12 application templates in both modes with synthetic terminal colors and validates the outputs. It runs no application hooks. The package also checks its file manifest before installation.

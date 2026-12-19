@@ -2,11 +2,14 @@
 
 pkgname=material-bibata-cursor
 pkgver=0.1.0.r0.g66bbecb
-pkgrel=1
+pkgrel=2
 pkgdesc="28 Bibata cursor themes coloured with Material Design 3 accents"
 arch=('any')
 url="https://github.com/SakibShahariar/material-bibata-cursor"
 license=('GPL-3.0-or-later')
+provides=('bibata-material-cursors')
+conflicts=('bibata-material-cursors')
+replaces=('bibata-material-cursors')
 makedepends=('fish' 'git' 'jq' 'librsvg' 'python' 'xorg-xcursorgen')
 source=(
   "material-bibata-cursor::git+https://github.com/SakibShahariar/material-bibata-cursor.git#commit=66bbecb3f04bcc42af50bfc1e60b5c2366a18837"

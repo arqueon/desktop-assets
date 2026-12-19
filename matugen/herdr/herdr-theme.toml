@@ -27,3 +27,4 @@ red = "{{dank16.color1.default.hex}}"
 blue = "{{colors.secondary.default.hex}}"
 teal = "{{colors.on_secondary_container.default.hex}}"
 peach = "{{dank16.color11.default.hex}}"
+

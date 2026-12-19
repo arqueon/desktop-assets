@@ -1,27 +1,30 @@
 pkgbase = arqueon-desktop-assets
 	pkgdesc = Curated desktop assets (meta packages)
 	pkgver = 1.3.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/arqueon/desktop-assets
 	arch = any
 	license = MIT
 
 pkgname = arqueon-desktop-assets
 	pkgdesc = Curated desktop assets — everything
-	depends = arqueon-desktop-engine
-	depends = arqueon-desktop-icons
-	depends = arqueon-desktop-themes
-	depends = arqueon-desktop-unified
-	depends = arqueon-desktop-qt
-	depends = arqueon-desktop-cursors
-	depends = arqueon-desktop-fonts
-	depends = arqueon-desktop-login
+	depends = arqueon-desktop-engine=1.3.0-3
+	depends = arqueon-desktop-icons=1.3.0-3
+	depends = arqueon-desktop-themes=1.3.0-3
+	depends = arqueon-desktop-unified=1.3.0-3
+	depends = arqueon-desktop-qt=1.3.0-3
+	depends = arqueon-desktop-cursors=1.3.0-3
+	depends = arqueon-desktop-fonts=1.3.0-3
+	depends = arqueon-desktop-login=1.3.0-3
 
 pkgname = arqueon-desktop-engine
-	pkgdesc = Dynamic Material colours and desktop settings
+	pkgdesc = Dynamic Material colours, GSettings/portal schemas and desktop settings
 	depends = matugen
 	depends = dconf
+	depends = gsettings-desktop-schemas
+	depends = xdg-desktop-portal-gtk
 	depends = xsettingsd
+	optdepends = flatpak: sandboxed application overrides when syncFlatpak is enabled in dms-theme-sync
 
 pkgname = arqueon-desktop-icons
 	pkgdesc = Dux Icons generator with GTK and Qt fallback themes
@@ -71,6 +74,7 @@ pkgname = arqueon-desktop-qt
 	depends = qt5ct
 	depends = qt6ct-kde
 	depends = qt6-tools
+	optdepends = qtengine: alternative Qt 6 platform theme consumer synchronized by dms-theme-sync
 
 pkgname = arqueon-desktop-cursors
 	pkgdesc = Cursor themes

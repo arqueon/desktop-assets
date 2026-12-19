@@ -1,7 +1,7 @@
 pkgbase = arqueon-desktop-matugen
 	pkgdesc = Dux Desktop Matugen templates and opt-in application integrations
 	pkgver = 2.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/arqueon/desktop-assets
 	arch = any
 	license = MIT

@@ -8,7 +8,7 @@
 # dependencies). The optional fonts-pairings meta has its own recipe.
 #
 # Nothing is installed to $HOME and no configuration is written: the runtime
-# theme is chosen by DankMaterialShell and propagated by its dms-theme-sync
+# theme is chosen by Dux Desktop and propagated by its dms-theme-sync
 # plugin. These packages only make the assets available.
 
 pkgbase=arqueon-desktop-assets
@@ -24,7 +24,7 @@ pkgname=(
   arqueon-desktop-login
 )
 pkgver=1.3.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Curated desktop assets (meta packages)"
 arch=('any')
 url="https://github.com/arqueon/desktop-assets"
@@ -33,24 +33,29 @@ license=('MIT')
 package_arqueon-desktop-assets() {
   pkgdesc="Curated desktop assets — everything"
   depends=(
-    arqueon-desktop-engine
-    arqueon-desktop-icons
-    arqueon-desktop-themes
-    arqueon-desktop-unified
-    arqueon-desktop-qt
-    arqueon-desktop-cursors
-    arqueon-desktop-fonts
-    arqueon-desktop-login
+    "arqueon-desktop-engine=${pkgver}-${pkgrel}"
+    "arqueon-desktop-icons=${pkgver}-${pkgrel}"
+    "arqueon-desktop-themes=${pkgver}-${pkgrel}"
+    "arqueon-desktop-unified=${pkgver}-${pkgrel}"
+    "arqueon-desktop-qt=${pkgver}-${pkgrel}"
+    "arqueon-desktop-cursors=${pkgver}-${pkgrel}"
+    "arqueon-desktop-fonts=${pkgver}-${pkgrel}"
+    "arqueon-desktop-login=${pkgver}-${pkgrel}"
   )
 }
 
 package_arqueon-desktop-engine() {
-  pkgdesc="Dynamic Material colours and desktop settings"
-  depends=(matugen dconf xsettingsd)
+  pkgdesc="Dynamic Material colours, GSettings/portal schemas and desktop settings"
+  depends=(matugen dconf gsettings-desktop-schemas xdg-desktop-portal-gtk xsettingsd)
+  optdepends=(
+    'flatpak: sandboxed application overrides when syncFlatpak is enabled in dms-theme-sync'
+  )
 }
 
 package_arqueon-desktop-icons() {
   pkgdesc="Dux Icons generator with GTK and Qt fallback themes"
+  # Standalone /usr/bin/dux-icons is required through Dux 2.2.0; Dux 2.2.1+
+  # embeds the generator in /usr/bin/dms while keeping external fallback compat.
   depends=(dux-icons adwaita-icon-theme breeze-icons)
 }
 
@@ -127,12 +132,17 @@ package_arqueon-desktop-unified() {
 
 package_arqueon-desktop-qt() {
   pkgdesc="Qt5/Qt6 consistency on a non-KDE Wayland session"
-  # QT_QPA_PLATFORMTHEME=qt6ct plus the palette DMS writes to
+  # QT_QPA_PLATFORMTHEME=qt6ct plus the palette Dux writes to
   # ~/.config/qt6ct/colors/. Never QT_QPA_PLATFORMTHEME=kde outside Plasma.
   # Kvantum and the CSD plugin moved to arqueon-desktop-unified.
   # dms-theme-sync needs qt6ct-kde rather than stock qt6ct to consume the
-  # KColorScheme palette exported by DMS. It provides/conflicts with qt6ct.
+  # KColorScheme palette exported by Dux. It provides/conflicts with qt6ct.
+  # qt6-tools supplies qtdiag and /usr/lib/qt6/bin/qtplugininfo (used by
+  # dms-theme-sync >= 0.22 to detect libqt6ct.so ABI mismatches after Qt bumps).
   depends=(qt5ct qt6ct-kde qt6-tools)
+  optdepends=(
+    'qtengine: alternative Qt 6 platform theme consumer synchronized by dms-theme-sync'
+  )
 }
 
 package_arqueon-desktop-cursors() {

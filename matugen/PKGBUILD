@@ -1,7 +1,7 @@
 # Build from this directory in the desktop-assets checkout.
 pkgname=arqueon-desktop-matugen
 pkgver=2.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Dux Desktop Matugen templates and opt-in application integrations"
 arch=(any)
 url="https://github.com/arqueon/desktop-assets"
